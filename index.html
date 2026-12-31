@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bineet Lenka, AI engineer in training</title>
+<meta name="description" content="I build AI agents, then check whether they are telling the truth. Third-year IT student at IIIT Bhubaneswar, looking for AI and ML engineering internships.">
+<meta property="og:title" content="Bineet Lenka, AI engineer in training">
+<meta property="og:description" content="I build AI agents, then check whether they are telling the truth.">
+<meta property="og:image" content="https://bineet12345.github.io/assets/preview.jpg">
+<meta property="og:url" content="https://bineet12345.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23071426'/><text x='7' y='24' font-family='sans-serif' font-weight='800' font-size='22' fill='%23a9d3f5'>B</text></svg>">
+<link rel="preload" href="assets/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="#main">Bineet Lenka</a>
+  <nav aria-label="Main">
+    <a href="#work">Projects</a>
+    <a href="#case">Try a case</a>
+    <a href="#record">Record</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="hero">
+    <div class="words">
+      <h1>I build AI agents, then check whether they are telling the truth.</h1>
+      <p class="lead">I’m Bineet, a <a class="claim" data-proof="college" href="https://www.linkedin.com/in/bineet-lenka-1b5267382">third-year IT student</a> at IIIT Bhubaneswar and a <a class="claim" data-proof="hana" href="https://www.linkedin.com/in/bineet-lenka-1b5267382">research intern at Hana AI</a>. I build <a class="claim" data-proof="agents" href="https://github.com/bineet12345/ai-detective/blob/main/backend/app/agent/team.py">systems where several agents work together</a>, and I’ve <a class="claim" data-proof="tuned" href="https://github.com/bineet12345/ai-detective/tree/main/backend/finetune">fine-tuned a small model to write SQL</a>. I’m looking for an internship as an AI or ML engineer.</p>
+      <p class="key"><span class="claim swatch"></span>Marked words open their proof.</p>
+      <p class="actions"><a class="button" href="#work">See my projects</a><a href="#case">Try to solve a case</a></p>
+    </div>
+    <div class="scene" id="scene">
+      <a class="win w1" href="#ai-detective" data-depth="-1" data-tilt="-16"><video src="assets/detective-loop.mp4" poster="assets/demo-poster.webp" muted loop playsinline aria-hidden="true"></video><span>AI Detective</span></a>
+      <a class="win w3" href="#videoagent" data-depth="-.6" data-tilt="18"><img src="assets/videoagent.webp" width="1000" height="672" alt=""><span>VideoAgent</span></a>
+      <img class="me" data-depth=".25" data-tilt="0" src="assets/bineet-cutout.webp" width="760" height="1392" alt="Bineet in a leather jacket and glasses, looking to one side">
+      <a class="win w2" href="#tripmate" data-depth="1.5" data-tilt="-11"><video src="assets/tripmate-loop.mp4" poster="assets/tripmate.webp" muted loop playsinline aria-hidden="true"></video><span>TripMate AI</span></a>
+    </div>
+  </section>
+
+  <section class="tunnel" id="work" aria-label="Projects">
+    <div class="stage">
+      <article id="ai-detective">
+        <div class="say">
+          <h2>AI Detective</h2>
+          <p>Ask why sales dropped. A team of agents suggests causes, tests them with SQL and writes a report in which <a class="claim" data-proof="cited" href="https://github.com/bineet12345/ai-detective/blob/main/backend/app/agent/evidence.py">every claim points to a query</a>.</p>
+          <p class="tools">LangGraph, FastAPI, PostgreSQL, Next.js, Docker</p>
+          <p class="actions"><button class="button" type="button" id="watch">Watch the demo</button><a href="https://github.com/bineet12345/ai-detective">Read the code</a></p>
+        </div>
+        <div class="air">
+          <div class="win main"><video src="assets/detective-loop.mp4" poster="assets/demo-poster.webp" muted loop playsinline preload="none" aria-label="AI Detective finding that Electronics ran out of stock"></video></div>
+          <p class="glass g1"><b>16 cases</b>with planted causes and false clues</p>
+          <p class="glass g2"><b>5 roles</b>from first look to skeptic to report</p>
+        </div>
+      </article>
+      <article id="tripmate">
+        <div class="say">
+          <h2>TripMate AI</h2>
+          <p>One sentence goes in and a full travel plan comes out: flights, hotels and every day hour by hour. Four agents share the job, and each conversation is saved.</p>
+          <p class="tools">LangGraph, FastAPI, PostgreSQL, Groq, Tavily, AviationStack</p>
+          <p class="actions"><a class="button" href="https://github.com/bineet12345/Tripmate-AI1">Read the code</a></p>
+        </div>
+        <div class="air">
+          <div class="win main"><video src="assets/tripmate-loop.mp4" poster="assets/tripmate.webp" muted loop playsinline preload="none" aria-label="TripMate AI turning a typed request into a seven-day plan for Japan"></video></div>
+          <p class="glass g1"><b>45 seconds</b>to plan a week in Japan</p>
+          <p class="glass g2"><b>4 agents</b>flights, hotels, itinerary, final plan</p>
+        </div>
+      </article>
+      <article id="videoagent">
+        <div class="say">
+          <h2>VideoAgent</h2>
+          <p>Give it a meeting or a YouTube link in Hindi, Hinglish or English. You get a summary, decisions and action items, then you can ask questions. If the answer isn’t in the recording, it says so.</p>
+          <p class="tools">LangChain, RAG, Sarvam AI, Whisper, Streamlit</p>
+          <p class="actions"><a class="button" href="https://github.com/bineet12345/video-summarizer">Read the code</a></p>
+        </div>
+        <div class="air">
+          <div class="win main"><img src="assets/videoagent.webp" width="1000" height="672" alt="VideoAgent chat. Asked about something not in the video, it replies that it could not find this in the transcript."></div>
+          <p class="glass g1"><b>2 minutes</b>to work through a 9-minute video</p>
+          <p class="glass g2"><b>3 languages</b>Hindi, Hinglish and English</p>
+        </div>
+      </article>
+      <nav class="dots" aria-label="Choose a project"><a href="#ai-detective">AI Detective</a><a href="#tripmate">TripMate AI</a><a href="#videoagent">VideoAgent</a></nav>
+    </div>
+  </section>
+
+  <section class="case" id="case" aria-labelledby="case-title">
+    <div class="wrap">
+      <h2 id="case-title">Revenue from Odisha fell 39.5%. Can you find out why?</h2>
+      <p class="intro">An online store lost sales in one state from 16 April. My AI agents came up with four explanations and wrote the SQL to test each one. Look at what they found, then name the cause.</p>
+      <figure>
+        <figcaption>Net revenue per day, customers in Odisha</figcaption>
+        <div id="chart"></div>
+      </figure>
+      <div class="board">
+        <div class="suspects" id="suspects" role="group" aria-label="Possible causes"></div>
+        <div class="evidence" id="evidence" aria-live="polite"></div>
+      </div>
+      <p class="note">The store is simulated, so the true cause is known. The evidence is from a real run of <a href="https://github.com/bineet12345/ai-detective">AI Detective</a>.</p>
+    </div>
+  </section>
+
+  <section class="work" id="inside">
+    <div class="wrap">
+      <h2>Inside AI Detective</h2>
+      <p class="intro">The hard part wasn’t building the agents. It was finding out when they were wrong. <a class="claim" data-proof="tests" href="https://github.com/bineet12345/ai-detective/actions">Over 200 automated tests</a> run on every push.</p>
+      <div class="two">
+        <div>
+          <h3>How the team works</h3>
+          <ol class="steps">
+            <li><b>First look.</b> Plain code measures the drop and finds what changed most in every table.</li>
+            <li><b>Planner.</b> Suggests up to four causes, each with a test.</li>
+            <li><b>Investigators.</b> Test the causes at the same time, writing their own SQL.</li>
+            <li><b>Skeptic.</b> Attacks every idea and rejects weak ones.</li>
+            <li><b>Reporter.</b> Writes the answer. Code removes any claim without evidence.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>What broke, and what I changed</h3>
+          <dl class="broke">
+            <dt>It blamed an app release that never happened.</dt>
+            <dd>An event can now be named only if a query checked that it took place.</dd>
+            <dt>It accepted “sales fell to zero” as the reason sales fell.</dt>
+            <dd>The skeptic now has to find the event behind a symptom.</dd>
+            <dt>It never thought of the store’s own price rise.</dt>
+            <dd>I added a scan that compares every table before and after, without naming causes.</dd>
+            <dt>It blamed a real ad cut that explained only 6% of the drop.</dt>
+            <dd>Code now checks the size of a cause. The model no longer decides that alone.</dd>
+          </dl>
+          <p>It still doesn’t solve every case. I’m measuring the full score on 16 cases and will publish it here, good or bad.</p>
+        </div>
+      </div>
+
+      <h3>Teaching a small model to write SQL</h3>
+      <p class="intro">I trained Qwen2.5-Coder 1.5B with LoRA on a free Kaggle GPU, using 2,000 generated questions and answers. Then I ran its SQL on a real database to see how many answers were right.</p>
+      <div class="bars" id="bars"></div>
+      <p>The last row matters most. On question types it had never seen, the model improved but still got most wrong, so it learned patterns more than it learned SQL.</p>
+    </div>
+  </section>
+
+  <section class="research" id="research">
+    <div class="wrap">
+      <h2>At Hana AI, I study what happens when a voice agent hears words nobody said.</h2>
+      <p class="intro">In healthcare, a wrong word can sound just as confident as a right one. I measure how often that happens and compare ways to prevent it at the speech recognition stage. I’m also drafting a short paper on audio language models.</p>
+    </div>
+  </section>
+
+  <section class="record" id="record">
+    <div class="wrap">
+      <h2>Record</h2>
+      <table>
+        <tbody>
+          <tr><th scope="row">Sep 2026 to now</th><td><b>Research Intern, Hana AI</b><br>Hallucination in medical voice agents</td></tr>
+          <tr><th scope="row">2024 to 2028</th><td><b>B.Tech in Information Technology, IIIT Bhubaneswar</b><br>CGPA 8.0 out of 10</td></tr>
+          <tr><th scope="row">Oct 2026</th><td><b>Fundamentals of Agents, Hugging Face</b><br>Agents Course certificate</td></tr>
+          <tr><th scope="row">Oct 2026</th><td><b>Technology Job Simulation, Deloitte Australia on Forage</b><br>Coding and development tasks</td></tr>
+          <tr><th scope="row">LeetCode</th><td><b><a class="claim" data-proof="leetcode" href="https://leetcode.com/u/Bineetlenka">Rating above 1700</a></b></td></tr>
+        </tbody>
+      </table>
+      <h3>What I work with</h3>
+      <p class="skills"><b>AI:</b> LangGraph, LangChain, RAG, LoRA fine-tuning, PyTorch, scikit-learn, evaluation of agents. <b>Speech:</b> Whisper, Sarvam AI. <b>Backend:</b> Python, SQL, FastAPI, PostgreSQL, Docker, GitHub Actions. <b>Frontend:</b> JavaScript, Streamlit, Next.js.</p>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Have a role where the answer has to be right?</h2>
+    <p><a class="mail" href="mailto:b424023@iiit-bh.ac.in">b424023@iiit-bh.ac.in</a></p>
+    <p class="social"><a href="https://github.com/bineet12345">GitHub</a><a href="https://www.linkedin.com/in/bineet-lenka-1b5267382">LinkedIn</a><a href="https://leetcode.com/u/Bineetlenka">LeetCode</a></p>
+  </div>
+</footer>
+
+<dialog id="proof" aria-labelledby="proof-title"><form method="dialog"><button aria-label="Close proof">Close</button></form><h2 id="proof-title"></h2><div id="proof-body"></div></dialog>
+<dialog id="film" aria-label="AI Detective demo"><form method="dialog"><button>Close</button></form><video controls preload="none" poster="assets/demo-poster.webp" width="1600" height="868"><source src="assets/ai-detective-demo.mp4" type="video/mp4"></video></dialog>
+<script src="data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
