@@ -26,7 +26,7 @@ video, img { display: block; }
 .top a { text-decoration: none; } .top a:hover { text-decoration: underline; } .name { font-weight: 600; } .top nav { display: flex; gap: 28px; }
 
 /* glass */
-.win, .glass { border: 1px solid #ffffff42; background: linear-gradient(145deg, #ffffff38, #ffffff12 45%, #ffffff1f); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 50px 90px -30px #000c, inset 0 1px 0 #ffffff4d; will-change: transform; }
+.win, .glass { border: 1px solid #ffffff42; background: linear-gradient(145deg, #6f93b6e0, #29435fe6 45%, #3d6087e0); box-shadow: 0 24px 40px -18px #000a, inset 0 1px 0 #ffffff4d; }
 .win { display: block; padding: 9px; border-radius: 20px; text-decoration: none; } .win video, .win img { width: 100%; height: auto; border-radius: 12px; background: #0e1117; }
 .win span { display: block; padding: 9px 8px 3px; font-weight: 500; line-height: 1.3; } a.win:hover { border-color: var(--ice); }
 .glass { background: linear-gradient(145deg, #1d3f63d9, #0a1a2fe6); border-radius: 18px; padding: 16px 20px; line-height: 1.4; color: #dbe8f4; } .glass b { display: block; font-weight: 400; font-size: 1.7rem; letter-spacing: -.03em; line-height: 1.15; color: #fff; }
@@ -36,7 +36,7 @@ video, img { display: block; }
 .words { position: relative; z-index: 6; width: min(46%, 640px); margin-left: max(24px, calc((100vw - 1240px) / 2)); padding: clamp(110px, 17vh, 170px) 0 90px; }
 .lead { font-size: 1.17rem; line-height: 1.7; margin-top: 26px; color: #e2edf7; } .key { margin-top: 18px; color: var(--soft); } .swatch { display: inline-block; width: 1.8em; height: .95em; margin-right: .7em; vertical-align: -.1em; }
 .scene { position: absolute; z-index: 2; right: max(0px, calc((100vw - 1500px) / 2)); bottom: 0; width: 54%; max-width: 820px; height: 100%; }
-.me { position: absolute; bottom: 0; left: 22%; height: min(84svh, 780px); width: auto; filter: drop-shadow(0 0 60px #0a1a2f88); transform-origin: 50% 100%; }
+.me { position: absolute; bottom: 0; left: 22%; height: min(84svh, 780px); width: auto; transform-origin: 50% 100%; }
 .scene .win { position: absolute; } .w1 { width: 54%; right: 3%; top: 13%; } .w2 { width: 56%; right: 1%; bottom: 9%; } .w3 { width: 35%; left: -3%; top: 62%; } .w1 span { text-align: right; }
 
 /* projects: windows in depth */
@@ -90,3 +90,8 @@ dialog h2 { font-size: 1.25rem; font-weight: 500; letter-spacing: -.015em; line-
 .clip { transform: rotateY(-9deg) rotateX(3deg) translate3d(-34px, 0, 60px); } .clip em { font-style: normal; color: var(--soft); } .clip p { font-size: 1.35rem; line-height: 1.5; margin-top: 6px; } .gap { font-style: normal; font-size: .95rem; padding: 3px 12px; border: 1px dashed var(--warm); color: var(--warm); border-radius: 7px; vertical-align: .1em; }
 .wrote { transform: rotateY(-9deg) rotateX(3deg); margin-top: -8px; padding-top: 34px !important; } .wrote .line { padding: 14px 0; border-top: 1px solid var(--line); } .wrote .line:first-of-type { border-top: 0; } .wrote .line b { font-size: 1rem; font-weight: 600; letter-spacing: 0; } .wrote .line p { color: #fff; } .wrote em { font-style: normal; color: var(--ice); } .wrote em.bad { color: var(--warm); }
 @media (max-width: 960px) { .paper { grid-template-columns: 1fr; gap: 48px; margin-top: 64px; } .clip { transform: rotateY(-5deg) translateX(-4px); } .wrote { transform: rotateY(-5deg); } .heard .glass { padding: 18px 20px; } .paper .bar { grid-template-columns: 128px 1fr 52px; } }
+
+/* smoothness: only what moves gets its own layer, and sections off screen are not drawn */
+.scene > *, .deep .main, .deep .glass, .deep .say { will-change: transform, opacity; backface-visibility: hidden; }
+.deep .stage { contain: strict; } .hero { contain: paint; }
+.work, .record, .research { content-visibility: auto; contain-intrinsic-size: auto 1100px; }
