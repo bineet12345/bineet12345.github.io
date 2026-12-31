@@ -53,3 +53,14 @@ const PROOF = {
   tests: { title: "Tested on every push", text: "GitHub Actions runs the backend tests against a real PostgreSQL, builds the web page and builds the Docker images.", link: ["See the runs", REPO + "/actions"] },
   leetcode: { title: "LeetCode rating above 1700", text: "The current rating and solved problems are on my profile.", link: ["Open my profile", "https://leetcode.com/u/Bineetlenka"] },
 };
+
+// The cards you can throw. "tone" picks a colour in style.css
+const CARDS = [
+  { t: "Hana AI", s: "Research intern, since September 2026", tone: "warm", p: "Evaluating hallucination in medical voice agents and comparing mitigation strategies at the speech recognition stage." },
+  { t: "AI Detective", s: "Agents that must prove their answers", tone: "ice", p: "A LangGraph team that finds out why sales dropped, with a SQL query behind every claim.", a: ["Read the code", "https://github.com/bineet12345/ai-detective"] },
+  { t: "TripMate AI", s: "Four agents, one travel plan", tone: "blue", p: "A LangGraph workflow for flights, hotels, itinerary and the final plan, behind a FastAPI backend with PostgreSQL.", a: ["Read the code", "https://github.com/bineet12345/Tripmate-AI1"] },
+  { t: "VideoAgent", s: "Ask a recording anything", tone: "white", p: "Summaries, decisions, action items and questions answered from the transcript, in English or Hinglish. Built with LangChain, Mistral, Whisper, Sarvam AI, Chroma and Streamlit.", a: ["Read the code", "https://github.com/bineet12345/video-summarizer"] },
+  { t: "Agents Course", s: "Hugging Face certificate", tone: "blue", p: "Fundamentals of Agents certificate from the Hugging Face Agents Course, October 2026." },
+  { t: "Deloitte job simulation", s: "Forage certificate", tone: "ice", p: "Deloitte Australia Technology Job Simulation, completed October 2026. Converted telemetry data in Python and wrote a software development proposal." },
+  { t: "LeetCode 1700+", s: "Data structures and algorithms", tone: "warm", p: "Practising data structures and algorithms, with a rating above 1700.", a: ["See the profile", "https://leetcode.com/u/Bineetlenka"] },
+];

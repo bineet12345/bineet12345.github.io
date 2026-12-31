@@ -182,3 +182,149 @@ if (!still) {
   all.forEach((v) => seen.observe(v));
   setInterval(update, 250);
 }
+
+/* ---------- numbers count up once ---------- */
+if (!still) new IntersectionObserver((list, self) => list.forEach((e) => {
+  if (!e.isIntersecting) return;
+  self.disconnect();
+  const all = [...document.querySelectorAll("[data-n]")], t0 = performance.now();
+  const run = (t) => {
+    const k = clamp((t - t0) / 1200), z = 1 - (1 - k) ** 4;
+    all.forEach((b) => { b.textContent = (b.dataset.n * z).toFixed(b.dataset.d || 0) + b.dataset.s; });
+    if (k < 1) requestAnimationFrame(run);
+  };
+  requestAnimationFrame(run);
+}), { threshold: 0.4 }).observe($("#nums"));
+
+/* ---------- VideoAgent: the two speech routes ---------- */
+{
+  const routes = { en: ["<b>Whisper</b>English goes to an open speech model running on the same machine.", "<b>Transcript</b>The chunks are joined back into one text."], hi: [$("#s1").innerHTML, $("#s2").innerHTML] };
+  ["en", "hi"].forEach((id) => $(`#${id}`).addEventListener("click", () => {
+    [$("#s1").innerHTML, $("#s2").innerHTML] = routes[id];
+    $("#en").setAttribute("aria-pressed", id === "en"); $("#hi").setAttribute("aria-pressed", id === "hi");
+  }));
+}
+
+/* ---------- a misheard sentence corrects itself while noise settles into speech ---------- */
+{
+  // [word, clarity needed to hear it, what is heard before that]
+  const words = [["I"], ["build", 0.2, "billed"], ["AI", 0.3, "a eye"], ["that"], ["listens,", 0.6, "lessens,"], ["and"], ["I"], ["study", 0.42, "steady"], ["what"], ["happens"], ["when"], ["it"], ["mishears.", 0.75, "Miss Here’s."]];
+  const norm = (s) => s.toLowerCase().replace(/[^a-z ]/g, "").split(" "), truth = norm(words.map((w) => w[0]).join(" "));
+  // Word error rate = word-level edit distance / length of the true sentence
+  const wer = (h) => { let row = [0, ...h.map((_, j) => j + 1)]; truth.forEach((t, i) => { const n = [i + 1]; h.forEach((w, j) => n.push(Math.min(row[j + 1] + 1, n[j] + 1, row[j] + (t === w ? 0 : 1)))); row = n; }); return Math.round((100 * row[h.length]) / truth.length); };
+  let shown = "";
+  const hear = (c) => {
+    const h = words.map((w) => (w[1] && c < w[1] ? w[2] : w[0])), k = h.join(" ");
+    if (k === shown) return; shown = k;
+    $("#heard").innerHTML = '<span aria-hidden="true">' + words.map((w, i) => (h[i] === w[0] ? w[0] : `<i>${h[i]}</i>`)).join(" ") + "</span>";
+    $("#wer").textContent = wer(norm(k)) + "%"; $("#cue").textContent = c >= 0.75 ? "Loud and clear" : "Scroll to tune in";
+  };
+  const cv = $("#sky"), gl = cv.getContext("webgl", { alpha: false, antialias: false });
+  let draw = () => {};
+  if (gl) {
+    const vs = `attribute vec2 g;attribute vec3 r;uniform float P,T,A,D;uniform vec2 M;varying vec3 c;varying float a;
+    vec3 tint(float t){t=clamp(t,0.,1.);vec3 p=vec3(.06,.17,.33),q=vec3(.25,.47,.7),s=vec3(.66,.83,.96),u=vec3(1.,.93,.8);
+      return t<.33?mix(p,q,t*3.):t<.66?mix(q,s,(t-.33)*3.):mix(s,u,(t-.66)*3.);}
+    float sq(float x){return x*x;}
+    void main(){float t=g.x*7.+T*.22,f=g.y;float env=pow(abs(sin(t*1.9)*sin(t*.77+1.)),.6);
+      float h=env*(exp(-sq((f-.2-.03*sin(t*2.3))*11.))*1.25+exp(-sq((f-.45-.09*sin(t*1.6))*12.))+exp(-sq((f-.73+.07*sin(t*1.1))*14.))*.7);
+      vec3 land=vec3((g.x-.5)*17.,h*1.9-2.6,(.5-f)*8.);
+      float th=r.x*6.2832+T*.12,ph=acos(2.*r.y-1.),ra=2.3+.5*sin(r.z*40.+T*1.6)+1.1*r.z*r.z;
+      vec3 fog=vec3(sin(ph)*cos(th),cos(ph),sin(ph)*sin(th))*ra+vec3(A>1.?3.3:0.,A>1.?-.3:-1.2,0.);
+      float m=smoothstep(r.z*.5,r.z*.5+.5,P);vec3 p=mix(fog,land,m);
+      float y=M.x*.18+(1.-P)*.3,x=.32*P+M.y*.08;
+      p.xz=mat2(cos(y),-sin(y),sin(y),cos(y))*p.xz;p.yz=mat2(cos(x),sin(x),-sin(x),cos(x))*p.yz;p.z-=9.;
+      float k=A>1.?1.9:1.55;gl_Position=vec4(p.x*k/A,p.y*k,0.,-p.z);
+      gl_PointSize=D*mix(2.3,1.9+h*2.2,m)*9./-p.z;c=mix(tint(.25+r.y*.5),tint(h*.95),m);a=mix(.75,.42+h*.6,m)*smoothstep(-17.,-9.,p.z);}`;
+    const fs = `precision mediump float;varying vec3 c;varying float a;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(c*a*smoothstep(.5,.2,d),1.);}`;
+    const pr = gl.createProgram();
+    for (const [k, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); gl.attachShader(pr, o); }
+    gl.linkProgram(pr); gl.useProgram(pr);
+    const nx = innerWidth < 760 ? 140 : 230, ny = innerWidth < 760 ? 48 : 64, N = nx * ny, d = new Float32Array(N * 5);
+    for (let i = 0; i < N; i++) d.set([(i % nx) / nx, Math.floor(i / nx) / ny, Math.random(), Math.random(), Math.random()], i * 5);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW);
+    for (const [n, s, o] of [["g", 2, 0], ["r", 3, 8]]) { const l = gl.getAttribLocation(pr, n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, s, gl.FLOAT, false, 20, o); }
+    const [uP, uT, uA, uD, uM] = ["P", "T", "A", "D", "M"].map((n) => gl.getUniformLocation(pr, n));
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(0.016, 0.031, 0.059, 1);
+    draw = (P, T) => {
+      const q = Math.min(devicePixelRatio || 1, 1.25), W = Math.round(cv.clientWidth * q), H = Math.round(cv.clientHeight * q);
+      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; gl.viewport(0, 0, W, H); }
+      gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(uP, P); gl.uniform1f(uT, T); gl.uniform1f(uA, W / H); gl.uniform1f(uD, q); gl.uniform2f(uM, mx, my); gl.drawArrays(gl.POINTS, 0, N);
+    };
+  }
+  const voice = $("#voice"), vow = $("#vow");
+  vow.innerHTML = vow.textContent.trim().split(/\s+/).map((w) => `<span>${w}</span>`).join(" ");
+  const lit = [...vow.children];
+  let P = 0, lastOn = -1;
+  if (still) { voice.classList.add("static"); lit.forEach((x) => x.classList.add("on")); hear(1); requestAnimationFrame(() => draw(1, 4)); }
+  else {
+    let near = false;
+    const loop = (t) => {
+      if (!near) return;
+      const r = voice.getBoundingClientRect(), want = clamp(-r.top / Math.max(1, r.height - innerHeight) / 0.85);
+      P += (want - P) * 0.12;
+      if (r.bottom > 0 && r.top < innerHeight) { hear(P); draw(P, t / 1000); }
+      const v = vow.getBoundingClientRect(), on = Math.round(clamp((innerHeight * 0.85 - v.top) / (v.height + innerHeight * 0.25)) * lit.length);
+      if (on !== lastOn) { lastOn = on; lit.forEach((x, i) => x.classList.toggle("on", i < on)); }
+      requestAnimationFrame(loop);
+    };
+    const close = new Set();
+    const watchNear = new IntersectionObserver((list) => {
+      list.forEach((e) => e.isIntersecting ? close.add(e.target) : close.delete(e.target));
+      const was = near; near = close.size > 0;
+      if (near && !was) requestAnimationFrame(loop);
+    }, { rootMargin: "30%" });
+    watchNear.observe(voice); watchNear.observe(vow);
+    hear(0);
+  }
+}
+
+/* ---------- cards you can throw ---------- */
+{
+  const box = $("#table"), small = matchMedia("(max-width: 760px)"), CW = 264, CH = 164, n = CARDS.length;
+  const cardsEls = CARDS.map((c) => el("button", { type: "button", className: `card ${c.tone}` }, el("b", { textContent: c.t }), el("span", { textContent: c.s })));
+  box.append(...cardsEls);
+  let bodies = [], moving = false, held = null, z = 1, skip = false;
+  const lay = () => { const W = box.clientWidth, H = box.clientHeight, cols = W > 1080 ? 4 : 3, rows = Math.ceil(n / cols); return CARDS.map((_, i) => ({ x: (W / cols) * ((i % cols) + 0.5 + (i >= cols && n % cols ? (cols - (n % cols)) / 2 : 0)) - CW / 2 + [-10, 8, -6, 12, -12, 8, 4][i], y: (H / rows) * (Math.floor(i / cols) + 0.5) - CH / 2 + [8, -12, 14, -6, 10, -10, 6][i], r: [-7, 4, -3, 6, -4, 7, -5][i], vx: 0, vy: 0, vr: 0 })); };
+  const paint = () => bodies.forEach((b, i) => { cardsEls[i].style.transform = small.matches ? "" : `translate3d(${b.x}px, ${b.y}px, 0) rotate(${b.r}deg)`; });
+  const step = () => {
+    const W = box.clientWidth - CW, H = box.clientHeight - CH; let live = !!held;
+    bodies.forEach((b, i) => {
+      if (held && held.i === i) return;
+      b.x += b.vx; b.y += b.vy; b.r += b.vr; b.vx *= 0.965; b.vy *= 0.965; b.vr *= 0.95;
+      if (b.x < 0 || b.x > W) { b.x = clamp(b.x, 0, W); b.vx *= -0.7; b.vr += b.vy * 0.04; }
+      if (b.y < 0 || b.y > H) { b.y = clamp(b.y, 0, H); b.vy *= -0.7; b.vr -= b.vx * 0.04; }
+      if (Math.hypot(b.vx, b.vy) > 0.05 || Math.abs(b.vr) > 0.02) live = true;
+    });
+    // A thrown card nudges the ones it hits
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      const a = bodies[i], b = bodies[j], dx = b.x - a.x, dy = b.y - a.y, sp = Math.hypot(a.vx - b.vx, a.vy - b.vy);
+      if (sp > 1.5 && Math.abs(dx) < CW * 0.8 && Math.abs(dy) < CH * 0.8) { const l = Math.hypot(dx, dy) || 1, f = sp * 0.12; b.vx += (dx / l) * f; b.vy += (dy / l) * f; a.vx -= (dx / l) * f; a.vy -= (dy / l) * f; }
+    }
+    paint(); if (live) requestAnimationFrame(step); else moving = false;
+  };
+  const go = () => { if (!moving) { moving = true; requestAnimationFrame(step); } };
+  const reset = () => { bodies = lay(); paint(); };
+  cardsEls.forEach((c, i) => {
+    c.addEventListener("pointerdown", (e) => { if (small.matches || e.button) return; c.setPointerCapture(e.pointerId); c.style.zIndex = ++z; held = { i, px: e.clientX, py: e.clientY, d: 0, t: e.timeStamp }; skip = false; bodies[i].vx = bodies[i].vy = 0; go(); });
+    c.addEventListener("pointermove", (e) => {
+      if (!held || held.i !== i) return;
+      const b = bodies[i], dx = e.clientX - held.px, dy = e.clientY - held.py, dt = Math.max(8, e.timeStamp - held.t) / 16.7;
+      b.x += dx; b.y += dy; b.vx = b.vx * 0.4 + (dx / dt) * 0.6; b.vy = b.vy * 0.4 + (dy / dt) * 0.6;
+      held = { ...held, px: e.clientX, py: e.clientY, d: held.d + Math.abs(dx) + Math.abs(dy), t: e.timeStamp }; if (held.d > 7) skip = true;
+    });
+    const drop = (e) => { if (!held || held.i !== i) return; const b = bodies[i]; if (still || e.timeStamp - held.t > 90) b.vx = b.vy = 0; b.vx = clamp(b.vx, -45, 45); b.vy = clamp(b.vy, -45, 45); b.vr = b.vx * 0.12; held = null; go(); };
+    c.addEventListener("pointerup", drop); c.addEventListener("pointercancel", drop);
+    c.addEventListener("click", () => {
+      if (skip) { skip = false; return; }
+      const x = CARDS[i], r = c.getBoundingClientRect();
+      $("#proof-title").textContent = x.t;
+      $("#proof-body").replaceChildren(el("p", { textContent: x.p }), ...(x.a ? [el("p", {}, el("a", { textContent: x.a[0], href: x.a[1] }))] : []));
+      proof.showModal();
+      if (innerWidth > 640) { proof.style.left = `${clamp(r.left, 16, innerWidth - proof.offsetWidth - 16)}px`; proof.style.top = `${clamp(r.top, 16, innerHeight - proof.offsetHeight - 16)}px`; } else proof.style.left = proof.style.top = "";
+    });
+  });
+  $("#tidy").addEventListener("click", reset);
+  if (small.matches) $("#hint").textContent = "Swipe through, and tap one to read more.";
+  let bw = 0; new ResizeObserver(() => { if (box.clientWidth !== bw) { bw = box.clientWidth; reset(); } }).observe(box);
+}

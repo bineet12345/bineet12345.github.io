@@ -42,6 +42,15 @@
     </div>
   </section>
 
+  <section class="nums" id="nums" aria-label="In numbers">
+    <div class="wrap">
+      <p><b data-n="2" data-s=" min">2 min</b>for VideoAgent to work through a 9-minute video</p>
+      <p><b data-n="45" data-s=" s">45 s</b>for TripMate AI to plan a week in Japan</p>
+      <p><b data-n="1700" data-s="+">1700+</b>LeetCode rating</p>
+      <p><b data-n="8" data-d="1" data-s="">8.0</b>CGPA at IIIT Bhubaneswar</p>
+    </div>
+  </section>
+
   <section class="tunnel" id="work" aria-label="Projects">
     <div class="stage">
       <article id="ai-detective">
@@ -84,6 +93,28 @@
         </div>
       </article>
       <nav class="dots" aria-label="Choose a project"><a href="#ai-detective">AI Detective</a><a href="#tripmate">TripMate AI</a><a href="#videoagent">VideoAgent</a></nav>
+    </div>
+  </section>
+
+  <section class="routes" id="how">
+    <div class="wrap">
+      <h2>Follow a recording through VideoAgent</h2>
+      <div class="pick" role="group" aria-label="Language of the recording"><button type="button" id="en" aria-pressed="false">English</button><button type="button" id="hi" aria-pressed="true">Hinglish</button></div>
+      <ol class="path" aria-live="polite">
+        <li><b>10 min</b>The audio is cut into chunks of up to ten minutes.</li>
+        <li class="own" id="s1"><b>25 sec</b>Each chunk is cut again, because Sarvam’s API rejects audio over 30 seconds.</li>
+        <li class="own" id="s2"><b>Sarvam AI</b>Turns Hinglish speech straight into English text.</li>
+        <li><b>500 characters</b>The transcript is split into small overlapping passages and embedded.</li>
+        <li><b>Top 4</b>Only the four closest passages reach the model with your question.</li>
+      </ol>
+      <h3>And a trip through TripMate AI</h3>
+      <p class="intro">People name countries, but flight services want airport codes. So a resolver first turns “India to Japan” into DEL and NRT. LangGraph then hands the trip from agent to agent.</p>
+      <ol class="path four">
+        <li><b>Flights</b>Looks up live schedules on AviationStack.</li>
+        <li><b>Hotels</b>Searches the web for places to stay with Tavily.</li>
+        <li><b>Itinerary</b>A Groq-hosted model drafts the days from both sets of results.</li>
+        <li><b>Final plan</b>A second model call turns the draft into one readable answer.</li>
+      </ol>
     </div>
   </section>
 
@@ -141,10 +172,39 @@
     </div>
   </section>
 
+  <section class="voice" id="voice">
+    <div class="hold">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <div class="wrap"><h2 id="heard" aria-label="I build AI that listens, and I study what happens when it mishears.">I build AI that listens, and I study what happens when it mishears.</h2></div>
+      <div class="wrap meter"><p><b id="wer">0%</b>word error rate</p><p id="cue">Scroll to tune in</p></div>
+    </div>
+  </section>
+
   <section class="research" id="research">
     <div class="wrap">
-      <h2>At Hana AI, I study what happens when a voice agent hears words nobody said.</h2>
-      <p class="intro">In healthcare, a wrong word can sound just as confident as a right one. I measure how often that happens and compare ways to prevent it at the speech recognition stage. I’m also drafting a short paper on audio language models.</p>
+      <p class="vow" id="vow">When a voice agent mishears a patient, the mistake sounds just as confident as the truth. At Hana AI, I compare ways to catch it at the moment speech becomes text.</p>
+      <p class="intro">I’m also drafting a short paper on audio language models.</p>
+    </div>
+  </section>
+
+  <section class="more" id="more">
+    <div class="wrap">
+      <h2>More on GitHub</h2>
+      <ul class="repos">
+        <li><a href="https://github.com/bineet12345/fraud-detection-platform"><h3>Fraud Detection Platform</h3><p>Scores card payments as they arrive and gives the reasons for each decision. The alert level weighs a missed fraud against a false alarm. It is trained on simulated payments.</p><span>scikit-learn, FastAPI, Docker</span></a></li>
+        <li><a href="https://github.com/bineet12345/ml-project"><h3>Student Score Prediction</h3><p>Predicts a student’s maths score from their background and other marks. It covers the whole path from raw data to a trained model, with experiments tracked in MLflow.</p><span>CatBoost, scikit-learn, MLflow, DVC</span></a></li>
+        <li><a href="https://github.com/bineet12345/dl-project1"><h3>Poultry Disease Classifier</h3><p>A learning project that spots coccidiosis in chickens from images. It reuses a trained image network and reached 79% accuracy.</p><span>TensorFlow, VGG16, DVC, Docker</span></a></li>
+        <li><a href="https://github.com/bineet12345/CHAT-BOT"><h3>Chatbot Experiments</h3><p>My first steps with language models: chatbots and text embeddings.</p><span>LangChain, Mistral, Hugging Face</span></a></li>
+      </ul>
+      <p class="actions"><a href="https://github.com/bineet12345?tab=repositories">See all my repositories</a></p>
+    </div>
+  </section>
+
+  <section class="desk" id="desk">
+    <div class="wrap">
+      <div class="deskhead"><h2>Everything else, within reach</h2><button type="button" class="ghost" id="tidy">Tidy up</button></div>
+      <p class="intro" id="hint">Drag a card, throw it, or open one to read more.</p>
+      <div id="table"></div>
     </div>
   </section>
 
@@ -160,8 +220,15 @@
           <tr><th scope="row">LeetCode</th><td><b><a class="claim" data-proof="leetcode" href="https://leetcode.com/u/Bineetlenka">Rating above 1700</a></b></td></tr>
         </tbody>
       </table>
-      <h3>What I work with</h3>
-      <p class="skills"><b>AI:</b> LangGraph, LangChain, RAG, LoRA fine-tuning, PyTorch, scikit-learn, evaluation of agents. <b>Speech:</b> Whisper, Sarvam AI. <b>Backend:</b> Python, SQL, FastAPI, PostgreSQL, Docker, GitHub Actions. <b>Frontend:</b> JavaScript, Streamlit, Next.js.</p>
+      <h2 class="short">If you only have thirty seconds</h2>
+      <dl class="brief">
+        <div><dt>Now</dt><dd>Research intern at Hana AI since September 2026, evaluating hallucination in medical voice agents and comparing fixes at the speech recognition stage.</dd></div>
+        <div><dt>Studying</dt><dd>B.Tech in Information Technology at IIIT Bhubaneswar, 2024 to 2028.</dd></div>
+        <div><dt>Looking for</dt><dd>AI engineer and AI/ML engineer internships, building products people use.</dd></div>
+        <div><dt>Agents and LLMs</dt><dd>LangGraph, LangChain, RAG, tool use, MCP, LoRA fine-tuning, prompt engineering, evaluation of agents.</dd></div>
+        <div><dt>Speech and ML</dt><dd>Whisper, Sarvam AI, PyTorch, scikit-learn, TensorFlow, OpenCV.</dd></div>
+        <div><dt>Backend</dt><dd>Python, FastAPI, PostgreSQL, SQL, JavaScript, Next.js, Docker, GitHub Actions.</dd></div>
+      </dl>
     </div>
   </section>
 </main>
